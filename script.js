@@ -544,26 +544,31 @@ const productosConsumibles = [
     nombre: "Papel Higiénico Junior",
     imagen: "img/junior.jpeg",
     descripcion: "Rollos de tamaño compacto para dispensadores Junior. Una opción práctica para baños de hogares, oficinas y negocios.",
+    presentaciones: ["Synko 140 mts", "Synko 160 mts", "ELITE 160 mts", "Marly 200 mts"],
   },
   {
     nombre: "Papel Higiénico Jumbo",
     imagen: "img/jumbo.jpeg",
     descripcion: "Rollos de mayor metraje para baños con uso frecuente; ayudan a reducir los cambios de rollo durante el día.",
+    presentaciones: ["Institucional 200 mts", "Pétalo 250 mts", "ELITE 500 mts"],
   },
   {
     nombre: "Toalla en Rollo",
     imagen: "img/toalla.jpeg",
     descripcion: "Toalla de papel en rollo para secado de manos y tareas de limpieza. Compatible con dispensadores de rollo según el formato.",
+    presentaciones: ["ELITE 180 mts", "Institucional 150 mts"],
   },
   {
     nombre: "Toalla Interdoblada",
     imagen: "img/interdoblada.jpeg",
     descripcion: "Toallas plegadas para dispensar una pieza a la vez, facilitar el secado de manos y mantener el área ordenada.",
+    presentaciones: ["GREYMOON 20 pz / 100 hojas", "Sanitas Kimberly Clark 20 pz / 100 hojas"],
   },
   {
     nombre: "Servilleta Barramesa",
     imagen: "img/servilleta.jpeg",
     descripcion: "Servilletas para mesas, cafeterías y servicios de alimentos; prácticas para acompañar comidas y bebidas.",
+    presentaciones: ["Soft & White YOFI 24 paquetes", "Pétalo Jr Kimberly Clark 24 paquetes"],
   },
 ];
 
@@ -572,14 +577,31 @@ function cargarProductosConsumibles() {
   if (!contenedor) return;
 
   contenedor.innerHTML = productosConsumibles
-    .map(({ nombre, imagen, descripcion }, index) => `
-      <article class="linea-card" style="--color-linea: ${["#4b8f8c", "#4b8eb0", "#7b77a8"][index % 3]}">
+    .map(({ nombre, imagen, descripcion, presentaciones }, index) => `
+      <article class="linea-card consumible-card" style="--color-linea: ${["#4b8f8c", "#4b8eb0", "#7b77a8"][index % 3]}" tabindex="0" role="button" aria-expanded="false" aria-label="Ver presentaciones de ${nombre}">
         <img src="${imagen}" alt="${nombre}" class="linea-img" loading="lazy" />
         <h3>${nombre.toUpperCase()}</h3>
         <p>${descripcion}</p>
+        <span class="consumible-indicacion">Ver presentaciones <i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span>
+        <ul class="consumible-presentaciones" hidden>${presentaciones.map((presentacion) => `<li>${presentacion}</li>`).join("")}</ul>
       </article>
     `)
     .join("");
+
+  const alternarTarjeta = (tarjeta) => {
+    const abierta = tarjeta.getAttribute("aria-expanded") === "true";
+    tarjeta.setAttribute("aria-expanded", String(!abierta));
+    tarjeta.querySelector(".consumible-presentaciones").hidden = abierta;
+  };
+  contenedor.querySelectorAll(".consumible-card").forEach((tarjeta) => {
+    tarjeta.addEventListener("click", () => alternarTarjeta(tarjeta));
+    tarjeta.addEventListener("keydown", (evento) => {
+      if (evento.key === "Enter" || evento.key === " ") {
+        evento.preventDefault();
+        alternarTarjeta(tarjeta);
+      }
+    });
+  });
 }
 
 cargarProductosConsumibles();
