@@ -2192,11 +2192,56 @@ span,
 }
 
 .pagina-consumibles .linea-card {
-  cursor: default;
+  cursor: pointer;
 }
 
 .pagina-consumibles .linea-card:hover {
   transform: none;
+}
+
+.pagina-consumibles .consumible-card:focus-visible {
+  outline: 3px solid #0b74a5;
+  outline-offset: 3px;
+}
+
+.pagina-consumibles .consumible-indicacion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  color: #0b74a5;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.pagina-consumibles .consumible-indicacion i {
+  transition: transform 180ms ease;
+}
+
+.pagina-consumibles .consumible-card[aria-expanded="true"] .consumible-indicacion i {
+  transform: rotate(180deg);
+}
+
+.pagina-consumibles .consumible-presentaciones {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina-consumibles .consumible-presentaciones li {
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #f0f7fa;
+  color: #25434f;
+  font-size: 0.92rem;
+  text-align: center;
+}
+
+.pagina-consumibles .consumible-presentaciones[hidden] {
+  display: none;
 }
 
 .pagina-consumibles .linea-card p {
